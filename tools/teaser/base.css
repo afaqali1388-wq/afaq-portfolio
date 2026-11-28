@@ -1,0 +1,22 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#0b0e19;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#eef1f8}
+#stage{position:absolute;inset:0;background:radial-gradient(1200px 700px at 70% 20%,var(--glow,#1a2140) 0%,#0b0e19 60%)}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{font-size:62px;font-weight:700;letter-spacing:-1.5px;line-height:1.12}
+.acc{color:var(--acc,#c8ff4d)}
+.panel{position:absolute;left:140px;top:105px;width:1000px;height:510px;background:#121729;border:1px solid #26304d;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.bar{height:56px;border-bottom:1px solid #26304d;display:flex;align-items:center;padding:0 24px;gap:10px}
+.dot{width:11px;height:11px;border-radius:50%;background:#2c3655}
+.pt{margin-left:14px;font-weight:600;font-size:17px;color:#c9d1e6}
+.tag{margin-left:auto;font-size:13px;padding:5px 12px;border-radius:999px;background:#1d2440;color:var(--soft,#9fb0ff)}
+.lbl{font-size:14px;color:#8d98b8}
+.card{background:#171d33;border:1px solid #2a3454;border-radius:14px;padding:18px 20px}
+.ok{color:var(--acc,#c8ff4d)}
+.chk{display:flex;align-items:center;gap:12px;font-size:18px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid #26304d;margin-bottom:10px}
+.chk b{margin-left:auto;font-size:14px;padding:4px 10px;border-radius:999px;background:rgba(200,255,77,.12);color:var(--acc,#c8ff4d)}
+.track{height:8px;border-radius:8px;background:#232c4a;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--fillc,#7c8cff)}
+.stamp{position:absolute;font-size:40px;font-weight:800;color:var(--acc,#c8ff4d);border:5px solid var(--acc,#c8ff4d);border-radius:14px;padding:6px 24px;letter-spacing:3px}
+.logo{font-size:92px;font-weight:800;letter-spacing:-3px;text-align:center}
+.sub{font-size:30px;color:#aab4d0;text-align:center}
+.foot{position:absolute;right:26px;bottom:20px;font-size:13px;color:#5d6888}
