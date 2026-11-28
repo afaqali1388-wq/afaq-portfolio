@@ -187,6 +187,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .site p{color:var(--muted);font-size:.95rem;margin-top:8px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tags span{font-size:.78rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* vertical (9:16) videos */
+.monitor .vbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,#1d2840,#07090e 70%);opacity:0;transition:opacity .35s}
+.monitor .vbg.on{opacity:1}
+.monitor .sv.vert{left:50%;top:5%;height:90%;width:auto;aspect-ratio:9/16;transform:translateX(-50%);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.6)}
+.monitor .fmt{position:absolute;right:14px;bottom:12px;font:11px ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .35s}
+.monitor .fmt.on{opacity:1}
+.work video.vert{object-fit:contain;background:radial-gradient(120% 90% at 50% 40%,#1d2840,#07090e 70%)}
 </style>
 </head>
 <body>
@@ -227,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="monitor">
         <video class="sv" data-i="0" src="/vid/showreel.v3.mp4" muted playsinline preload="auto"></video>
         <video class="sv" data-i="1" src="/vid/saas.v3.mp4" muted playsinline preload="metadata"></video>
-        <video class="sv" data-i="2" src="/vid/ugc.v3.mp4" muted playsinline preload="metadata"></video>
+        <div class="vbg" data-i="2"></div><video class="sv vert" data-i="2" src="/vid/ugc.v3.mp4" muted playsinline preload="metadata"></video><span class="fmt" data-i="2">9:16</span>
         <div class="hud"><span><i class="rec"></i><b id="scene-name">Video editing</b></span><span id="tc">00:00:00:00</span></div>
       </div>
       <div class="transport">
@@ -367,7 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="lead" style="margin-bottom:40px">Hover to play. Full case studies are available on request.</p>
     <div class="grid g3">
       <div class="card"><video src="/vid/saas.v3.mp4" muted loop playsinline preload="metadata"></video><h3>SaaS product video</h3><p>UI animation that explains the product in seconds.</p></div>
-      <div class="card"><video src="/vid/ugc.v3.mp4" muted loop playsinline preload="metadata"></video><h3>UGC-style ad</h3><p>Native-feeling edits built for paid social.</p></div>
+      <div class="card"><video class="vert" src="/vid/ugc.v3.mp4" muted loop playsinline preload="metadata"></video><h3>UGC-style ad</h3><p>Native-feeling edits built for paid social.</p></div>
       <div class="card"><video src="/vid/showreel.v3.mp4" muted loop playsinline preload="metadata"></video><h3>Motion &amp; VFX reel</h3><p>Motion graphics, 3D, product and game animation.</p></div>
     </div>
   </div>
@@ -523,6 +531,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     return `00:${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}:${String(f).padStart(2,'0')}`; };
   function setScene(i, local = 0) {
     cur = i; vids.forEach((v,k) => { v.classList.toggle('on', k===i); if (k!==i) v.pause(); });
+    ed.querySelectorAll('.vbg,.fmt').forEach(el => el.classList.toggle('on', +el.dataset.i===i));
     tabs.forEach((t,k) => t.classList.toggle('on', k===i)); clips.forEach((c,k) => c.classList.toggle('on', k===i));
     document.getElementById('scene-name').textContent = names[i];
     const v = vids[i]; try { v.currentTime = local; } catch(e) {}
